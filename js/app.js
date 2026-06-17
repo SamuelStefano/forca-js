@@ -1,13 +1,16 @@
 const MAX_ERROS = 6;
 
 let palavra = "";
+let categoria = "";
 let letrasCertas = [];
 let erradas = [];
 let erros = 0;
 let acabou = false;
 
 function novoJogo() {
-  palavra = sortearPalavra();
+  const sorteio = sortearPalavra();
+  palavra = sorteio.palavra;
+  categoria = sorteio.categoria;
   letrasCertas = [];
   erradas = [];
   erros = 0;
@@ -80,6 +83,7 @@ function desenharBoneco() {
 
 function desenhar() {
   document.getElementById("palavra").textContent = mascarar();
+  document.getElementById("categoria").textContent = categoria;
   desenharBoneco();
   atualizarTeclado();
 
@@ -89,9 +93,11 @@ function desenhar() {
   } else if (acabou) {
     status.textContent = "Você perdeu! A palavra era " + palavra + ".";
   } else {
-    status.textContent = "Erros: " + erros + " / " + MAX_ERROS;
+    status.textContent = "Vidas restantes: " + (MAX_ERROS - erros);
   }
 }
+
+document.getElementById("novo-jogo").addEventListener("click", novoJogo);
 
 document.addEventListener("keydown", (e) => {
   const letra = e.key.toUpperCase();

@@ -101,3 +101,29 @@ h1 {
 .tecla.errada {
   background: #dc2626;
 }
+
+.categoria {
+  color: #38bdf8;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1rem;
+  font-size: 0.9rem;
+}
+
+.novo-jogo {
+  margin-top: 1.5rem;
+  padding: 0.7rem 1.6rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  background: #6366f1;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.novo-jogo:hover {
+  background: #4f46e5;
+}
