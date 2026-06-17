@@ -58,6 +58,28 @@ h1 {
   font-size: 1.2rem;
   margin-bottom: 1rem;
   min-height: 1.5rem;
+  font-weight: 600;
+}
+
+.status.venceu {
+  color: #4ade80;
+  animation: pulso 0.5s ease;
+}
+
+.status.perdeu {
+  color: #f87171;
+  animation: tremor 0.4s ease;
+}
+
+@keyframes pulso {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+@keyframes tremor {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
 }
 
 .dica {
@@ -139,4 +161,25 @@ h1 {
 
 .novo-jogo:hover {
   background: #4f46e5;
+}
+
+@media (max-width: 480px) {
+  .jogo {
+    padding: 1rem;
+  }
+
+  .palavra {
+    font-size: 1.8rem;
+    letter-spacing: 0.2rem;
+  }
+
+  .teclado {
+    grid-template-columns: repeat(7, 1fr);
+    max-width: 320px;
+  }
+
+  .placar {
+    gap: 0.8rem;
+    font-size: 0.8rem;
+  }
 }

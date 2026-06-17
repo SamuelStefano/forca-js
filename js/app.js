@@ -92,6 +92,7 @@ function montarTeclado() {
     const botao = document.createElement("button");
     botao.textContent = letra;
     botao.className = "tecla";
+    botao.setAttribute("aria-label", "Letra " + letra);
     botao.addEventListener("click", () => jogar(letra));
     teclado.appendChild(botao);
   });
@@ -124,10 +125,13 @@ function desenhar() {
   desenharPlacar();
 
   const status = document.getElementById("status");
+  status.classList.remove("venceu", "perdeu");
   if (acabou && venceu()) {
     status.textContent = "Você venceu!";
+    status.classList.add("venceu");
   } else if (acabou) {
     status.textContent = "Você perdeu! A palavra era " + palavra + ".";
+    status.classList.add("perdeu");
   } else {
     status.textContent = "Vidas restantes: " + (MAX_ERROS - erros);
   }
