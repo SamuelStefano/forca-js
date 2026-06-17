@@ -63,3 +63,41 @@ h1 {
 .dica {
   color: #94a3b8;
 }
+
+.teclado {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 0.4rem;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.tecla {
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.6rem 0;
+  border: none;
+  border-radius: 8px;
+  background: #334155;
+  color: #f8fafc;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.2s ease;
+}
+
+.tecla:hover:not(:disabled) {
+  background: #475569;
+  transform: translateY(-2px);
+}
+
+.tecla:disabled {
+  cursor: default;
+  opacity: 0.85;
+}
+
+.tecla.certa {
+  background: #16a34a;
+}
+
+.tecla.errada {
+  background: #dc2626;
+}

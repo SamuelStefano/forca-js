@@ -2,14 +2,17 @@ const MAX_ERROS = 6;
 
 let palavra = "";
 let letrasCertas = [];
+let erradas = [];
 let erros = 0;
 let acabou = false;
 
 function novoJogo() {
   palavra = sortearPalavra();
   letrasCertas = [];
+  erradas = [];
   erros = 0;
   acabou = false;
+  montarTeclado();
   desenhar();
 }
 
@@ -25,18 +28,47 @@ function venceu() {
 }
 
 function jogar(letra) {
-  if (acabou || letrasCertas.includes(letra)) return;
+  if (acabou || letrasCertas.includes(letra) || erradas.includes(letra)) return;
 
-  if (palavra.includes(letra)) {
-    letrasCertas.push(letra);
+  if (letra >= "A" && letra <= "Z" && letra.length === 1) {
+    if (palavra.includes(letra)) {
+      letrasCertas.push(letra);
+    } else {
+      erradas.push(letra);
+      erros++;
+    }
   } else {
-    erros++;
+    return;
   }
 
   if (venceu()) acabou = true;
   if (erros >= MAX_ERROS) acabou = true;
 
   desenhar();
+}
+
+const ALFABETO = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+
+function montarTeclado() {
+  const teclado = document.getElementById("teclado");
+  teclado.innerHTML = "";
+  ALFABETO.forEach((letra) => {
+    const botao = document.createElement("button");
+    botao.textContent = letra;
+    botao.className = "tecla";
+    botao.addEventListener("click", () => jogar(letra));
+    teclado.appendChild(botao);
+  });
+}
+
+function atualizarTeclado() {
+  document.querySelectorAll(".tecla").forEach((botao) => {
+    const letra = botao.textContent;
+    const usada = letrasCertas.includes(letra) || erradas.includes(letra);
+    botao.disabled = usada || acabou;
+    botao.classList.toggle("certa", letrasCertas.includes(letra));
+    botao.classList.toggle("errada", erradas.includes(letra));
+  });
 }
 
 function desenharBoneco() {
@@ -49,6 +81,7 @@ function desenharBoneco() {
 function desenhar() {
   document.getElementById("palavra").textContent = mascarar();
   desenharBoneco();
+  atualizarTeclado();
 
   const status = document.getElementById("status");
   if (acabou && venceu()) {
