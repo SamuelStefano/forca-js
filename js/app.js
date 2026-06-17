@@ -15,6 +15,7 @@ function novoJogo() {
   erradas = [];
   erros = 0;
   acabou = false;
+  computou = false;
   montarTeclado();
   desenhar();
 }
@@ -52,6 +53,38 @@ function jogar(letra) {
 
 const ALFABETO = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 
+let placar = carregarPlacar();
+let computou = false;
+
+function carregarPlacar() {
+  const salvo = localStorage.getItem("forca-placar");
+  if (salvo) return JSON.parse(salvo);
+  return { vitorias: 0, derrotas: 0, sequencia: 0 };
+}
+
+function salvarPlacar() {
+  localStorage.setItem("forca-placar", JSON.stringify(placar));
+}
+
+function registrarResultado() {
+  if (computou) return;
+  computou = true;
+  if (venceu()) {
+    placar.vitorias++;
+    placar.sequencia++;
+  } else {
+    placar.derrotas++;
+    placar.sequencia = 0;
+  }
+  salvarPlacar();
+}
+
+function desenharPlacar() {
+  document.getElementById("vitorias").textContent = placar.vitorias;
+  document.getElementById("derrotas").textContent = placar.derrotas;
+  document.getElementById("sequencia").textContent = placar.sequencia;
+}
+
 function montarTeclado() {
   const teclado = document.getElementById("teclado");
   teclado.innerHTML = "";
@@ -86,6 +119,9 @@ function desenhar() {
   document.getElementById("categoria").textContent = categoria;
   desenharBoneco();
   atualizarTeclado();
+
+  if (acabou) registrarResultado();
+  desenharPlacar();
 
   const status = document.getElementById("status");
   if (acabou && venceu()) {
