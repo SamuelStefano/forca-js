@@ -39,8 +39,16 @@ function jogar(letra) {
   desenhar();
 }
 
+function desenharBoneco() {
+  document.querySelectorAll(".forca .parte").forEach((parte) => {
+    const erroDaParte = Number(parte.dataset.erro);
+    parte.classList.toggle("visivel", erroDaParte <= erros);
+  });
+}
+
 function desenhar() {
   document.getElementById("palavra").textContent = mascarar();
+  desenharBoneco();
 
   const status = document.getElementById("status");
   if (acabou && venceu()) {

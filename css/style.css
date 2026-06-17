@@ -22,6 +22,31 @@ h1 {
   margin-bottom: 2rem;
 }
 
+.forca {
+  width: 200px;
+  height: 220px;
+  margin-bottom: 1.5rem;
+}
+
+.forca .base {
+  stroke: #475569;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.forca .parte {
+  stroke: #f8fafc;
+  stroke-width: 6;
+  stroke-linecap: round;
+  fill: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.forca .parte.visivel {
+  opacity: 1;
+}
+
 .palavra {
   font-size: 2.5rem;
   letter-spacing: 0.4rem;
